@@ -1,22 +1,23 @@
 {
   "name": "Helldivers 2 Universal Mod Loader",
-  "version": "2.0.6",
-  "revision": "loader-v2.0.6",
-  "display_version": "v2.0.6",
-  "steam_build": 26568081,
+  "version": "2.0.7",
+  "revision": "loader-v2.0.7",
+  "display_version": "v2.0.7",
+  "steam_build": 26926980,
   "supported_steam_builds": [
     25988413,
     26088801,
     26251122,
-    26568081
+    26568081,
+    26926980
   ],
-  "exe_version": "1.8.47139.0",
+  "exe_version": "1.8.47447.0",
   "runtime_verified": true,
   "files": {
-    "data/9ba626afa44a3aa3.patch_0": "5878AC8E631401D324B266D2B2E6063D09DEB4587047232E7AD75389AA652075",
+    "data/9ba626afa44a3aa3.patch_0": "5CEED3E97A4889521654431C7C16B90F4B1D8811A8446825044C41B3950E0043",
     "data/9ba626afa44a3aa3.patch_0.stream": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
     "data/9ba626afa44a3aa3.patch_0.gpu_resources": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "UniversalModLoader-README.txt": "3DA4D54C80EAA0EF51F7471BFAB7015F67F6E6444162BA5BDF7A62286A92FF41",
+    "UniversalModLoader-README.txt": "64A60340BDE7F0161B459B8EB9D04D58DAA474760D384654CCEBECC53D360D8D",
     "thumbnail.png": "8BAB4E2A32C112CEBC3B92C5093ACEC72EC0AC1982C0FA9F475A97CD91823961"
   },
   "provides": {

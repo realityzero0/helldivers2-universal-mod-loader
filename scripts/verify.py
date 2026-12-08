@@ -24,6 +24,14 @@ print(f"Verifying package: {ZIP_PATH} ({ZIP_PATH.stat().st_size} bytes)")
 with zipfile.ZipFile(ZIP_PATH, "r") as z:
     m = json.loads(z.read("UniversalModLoader-manifest.json").decode("utf-8"))
     print(f"Manifest version: {m.get('version')} (revision: {m.get('revision')})")
+
+    mm = json.loads(z.read("manifest.json").decode("utf-8"))
+    assert mm.get("Version") == 1, f"manifest.json must use Version 1 schema, got {mm.get('Version')!r}"
+    assert isinstance(mm.get("Guid"), str) and len(mm["Guid"]) >= 32, "manifest.json missing valid Guid"
+    assert isinstance(mm.get("Options"), list) and len(mm["Options"]) >= 1, "manifest.json missing Options"
+    for opt in mm["Options"]:
+        assert isinstance(opt.get("Include"), list) and len(opt["Include"]) >= 1, "manifest.json option missing Include"
+    print(f"  [OK] Mod manager manifest.json valid (Version {mm['Version']}, Guid {mm['Guid']})")
     
     for fname, expected in m["files"].items():
         actual = hashlib.sha256(z.read(fname)).hexdigest().upper()

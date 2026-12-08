@@ -1,5 +1,18 @@
 # Changelog — Helldivers 2 Universal Mod Loader
 
+## [2.0.7] - Mod Manager Manifest V1 Fix & Steam Build 26926980 Compatibility
+
+### Bug Fixes & Packaging
+1. **Fixed `manifest.json` Schema Version for Mod Managers (Arsenal / HD2 Mod Manager)**
+   * Changed `"Version"` in `manifest.json` from `2` to `1` to match the standard V1 manifest schema already used by UML and the HD2 mod ecosystem.
+   * Resolves `v2 manifest deserialization failed: missing field 'Guid'` errors when installing the archive in strict V2 manifest parsers (Arsenal / HD2 Mod Manager).
+   * Added automated `manifest.json` V1 schema validation (`Version == 1`, valid `Guid`, non-empty `Options` / `Include`) to `scripts/verify.py`.
+2. **Helldivers 2 Steam Build `26926980` (`1.8.47447.0`) Compatibility**
+   * Verified clean boot, archive patch discovery, F9 settings overlay rendering, and pure-Lua mod operation on the December 8, 2026 game update (`helldivers2.exe` `1.8.47447.0`).
+   * Updated supported Steam build metadata in `UniversalModLoader-manifest.json` and `UniversalModLoader-README.txt`.
+
+---
+
 ## [2.0.6] - Chef Render Hook Adoption (Helldiver POV Fix) & Watch Handle Cleanup
 
 ### Bug Fixes
