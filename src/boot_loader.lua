@@ -1,4 +1,4 @@
--- Universal Mod Loader v2.0.7 for Helldivers 2 (Steam Builds 25988413 / 26088801 / 26251122+ / Lua 5.1)
+-- Universal Mod Loader v2.0.8 for Helldivers 2 (Steam Builds 25988413 / 26088801 / 26251122+ / Lua 5.1)
 -- Replaces engine boot resource 0xF476DF93691895FA in bundle 9ba626afa44a3aa3
 -- Unifies All Helldivers 2 Modding Standards:
 --   1. Bingus Shared Loader (CowboyBingus / v17 / v20 / v21 / API 1 + BingusRuntime v1)
@@ -221,7 +221,7 @@ local function open_log()
         if f then
             log_handle = f
             active_log_path = path
-            f:write(string.format("\n--- Universal Mod Loader v2.0.7 Booted at %s ---\n", os.date and os.date("%Y-%m-%d %H:%M:%S") or "now"))
+            f:write(string.format("\n--- Universal Mod Loader v2.0.8 Booted at %s ---\n", os.date and os.date("%Y-%m-%d %H:%M:%S") or "now"))
             f:flush()
             return log_handle
         end
@@ -516,20 +516,20 @@ end
 set_active_uml_locale("auto")
 
 local UML_UI_STRINGS = {
-    ["en"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD SUBMENUS", pane_mods = "[PANE: MOD LIST]", pane_opts = "[PANE: MOD OPTIONS]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  ITEM %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SELECTED MOD: %s (%d OPTIONS) - PRESS RIGHT ARROW, SPACE, OR 1-0 TO EDIT THIS MOD'S OPTIONS. PRESS [-] OR [=] TO ADJUST UI SCALE." },
-    ["en-GB"]   = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD SUBMENUS", pane_mods = "[PANE: MOD LIST]", pane_opts = "[PANE: MOD OPTIONS]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  ITEM %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SELECTED MOD: %s (%d OPTIONS) - PRESS RIGHT ARROW, SPACE, OR 1-0 TO EDIT THIS MOD'S OPTIONS. PRESS [-] OR [=] TO ADJUST UI SCALE." },
-    ["fr"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - SOUS-MENUS MODS", pane_mods = "[VOLET: LISTE MODS]", pane_opts = "[VOLET: OPTIONS]", mods = "MODS (%d)  [1-0 ACCES]", submenu = "SOUS-MENU: %s  |  ELEMENT %d/%d  |  PAGE %d/%d (%d/PG)", on = "< OUI >", off = "< NON >", desc_mod = "MOD SELECTIONNE: %s (%d OPTIONS) - APPUYEZ SUR DROITE, ESPACE OU 1-0 POUR MODIFIER LES OPTIONS. [-]/[=] POUR TAILLE UI." },
-    ["de"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD-UNTERMENUS", pane_mods = "[BEREICH: MOD-LISTE]", pane_opts = "[BEREICH: OPTIONEN]", mods = "MODS (%d)  [1-0 WAHL]", submenu = "UNTERMENU: %s  |  EINTRAG %d/%d  |  SEITE %d/%d (%d/S.)", on = "< EIN >", off = "< AUS >", desc_mod = "AKTIVER MOD: %s (%d OPTIONEN) - RECHTS, LEERTASTE ODER 1-0 ZUM BEARBEITEN DRUCKEN. [-]/[=] FUR UI-SKALIERUNG." },
-    ["it"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - SOTTOMENU MOD", pane_mods = "[PANNELLO: MOD]", pane_opts = "[PANNELLO: OPZIONI]", mods = "MOD (%d)  [1-0 SALTA]", submenu = "SOTTOMENU: %s  |  VOCE %d/%d  |  PAG %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "MOD SELEZIONATA: %s (%d OPZIONI) - PREMI DESTRA, SPAZIO O 1-0 PER MODIFICARE LE OPZIONI. [-]/[=] SCALA UI." },
-    ["es"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - SUBMENUS DE MODS", pane_mods = "[PANEL: LISTA MODS]", pane_opts = "[PANEL: OPCIONES]", mods = "MODS (%d)  [1-0 SALTAR]", submenu = "SUBMENU: %s  |  ELEMENTO %d/%d  |  PAG %d/%d (%d/PG)", on = "< SI >", off = "< NO >", desc_mod = "MOD SELECCIONADO: %s (%d OPCIONES) - PULSA DERECHA, ESPACIO O 1-0 PARA EDITAR OPCIONES. [-]/[=] ESCALA UI." },
-    ["es-419"]  = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - SUBMENUS DE MODS", pane_mods = "[PANEL: LISTA MODS]", pane_opts = "[PANEL: OPCIONES]", mods = "MODS (%d)  [1-0 SALTAR]", submenu = "SUBMENU: %s  |  ELEMENTO %d/%d  |  PAG %d/%d (%d/PG)", on = "< SI >", off = "< NO >", desc_mod = "MOD SELECCIONADO: %s (%d OPCIONES) - PRESIONA DERECHA, ESPACIO O 1-0 PARA EDITAR OPCIONES. [-]/[=] ESCALA UI." },
-    ["pt-BR"]   = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - SUBMENUS DE MODS", pane_mods = "[PAINEL: MODS]", pane_opts = "[PAINEL: OPCOES]", mods = "MODS (%d)  [1-0 ATALHO]", submenu = "SUBMENU: %s  |  ITEM %d/%d  |  PAG %d/%d (%d/PG)", on = "< LIG >", off = "< DES >", desc_mod = "MOD SELECIONADO: %s (%d OPCOES) - PRESSIONE DIREITA, ESPACO OU 1-0 PARA EDITAR OPCOES. [-]/[=] ESCALA UI." },
-    ["pl"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - PODMENU MODOW", pane_mods = "[PANEL: LISTA MODOW]", pane_opts = "[PANEL: OPCJE]", mods = "MODY (%d)  [1-0 SKOK]", submenu = "PODMENU: %s  |  POZYCJA %d/%d  |  STR %d/%d (%d/STR)", on = "< WL >", off = "< WYL >", desc_mod = "WYBRANY MOD: %s (%d OPCJI) - NACISNIJ PRAWO, SPACJE LUB 1-0 ABY EDYTOWAC OPCJE. [-]/[=] SKALA UI." },
-    ["ru"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - PODMENYU MODOV", pane_mods = "[PANEL: SPISOK MODOV]", pane_opts = "[PANEL: NASTROYKI]", mods = "MODY (%d)  [1-0 VYBOR]", submenu = "PODMENYU: %s  |  ELEMENT %d/%d  |  STR %d/%d (%d/STR)", on = "< VKL >", off = "< VYKL >", desc_mod = "VYBRAN MOD: %s (%d OPTSIY) - NAZHMITE VPRAVO, PROBEL ILI 1-0 DLYA NASTROYKI. [-]/[=] MASSHTAB UI." },
-    ["ja"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD SUBMENUS (JA)", pane_mods = "[PANE: MOD ICHIRAN]", pane_opts = "[PANE: SETTEI]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  KOMOKU %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SENTAKU MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
-    ["ko"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD SUBMENUS (KO)", pane_mods = "[PANE: MOD MOKROK]", pane_opts = "[PANE: SEOLJEONG]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  HANGMOK %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SEONTAEK MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
-    ["zh-Hans"] = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD SUBMENUS (ZHS)", pane_mods = "[PANE: MOD LIEBIAO]", pane_opts = "[PANE: XUANXIANG]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  XIANGMU %d/%d  |  PAGE %d/%d (%d/PG)", on = "< KAI >", off = "< GUAN >", desc_mod = "DANGQIAN MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
-    ["zh-Hant"] = { hdr = "UNIVERSAL MOD LOADER v2.0.7 - MOD SUBMENUS (ZHT)", pane_mods = "[PANE: MOD LIEBIAO]", pane_opts = "[PANE: XUANXIANG]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  XIANGMU %d/%d  |  PAGE %d/%d (%d/PG)", on = "< KAI >", off = "< GUAN >", desc_mod = "DANGQIAN MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
+    ["en"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD SUBMENUS", pane_mods = "[PANE: MOD LIST]", pane_opts = "[PANE: MOD OPTIONS]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  ITEM %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SELECTED MOD: %s (%d OPTIONS) - PRESS RIGHT ARROW, SPACE, OR 1-0 TO EDIT THIS MOD'S OPTIONS. PRESS [-] OR [=] TO ADJUST UI SCALE." },
+    ["en-GB"]   = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD SUBMENUS", pane_mods = "[PANE: MOD LIST]", pane_opts = "[PANE: MOD OPTIONS]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  ITEM %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SELECTED MOD: %s (%d OPTIONS) - PRESS RIGHT ARROW, SPACE, OR 1-0 TO EDIT THIS MOD'S OPTIONS. PRESS [-] OR [=] TO ADJUST UI SCALE." },
+    ["fr"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - SOUS-MENUS MODS", pane_mods = "[VOLET: LISTE MODS]", pane_opts = "[VOLET: OPTIONS]", mods = "MODS (%d)  [1-0 ACCES]", submenu = "SOUS-MENU: %s  |  ELEMENT %d/%d  |  PAGE %d/%d (%d/PG)", on = "< OUI >", off = "< NON >", desc_mod = "MOD SELECTIONNE: %s (%d OPTIONS) - APPUYEZ SUR DROITE, ESPACE OU 1-0 POUR MODIFIER LES OPTIONS. [-]/[=] POUR TAILLE UI." },
+    ["de"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD-UNTERMENUS", pane_mods = "[BEREICH: MOD-LISTE]", pane_opts = "[BEREICH: OPTIONEN]", mods = "MODS (%d)  [1-0 WAHL]", submenu = "UNTERMENU: %s  |  EINTRAG %d/%d  |  SEITE %d/%d (%d/S.)", on = "< EIN >", off = "< AUS >", desc_mod = "AKTIVER MOD: %s (%d OPTIONEN) - RECHTS, LEERTASTE ODER 1-0 ZUM BEARBEITEN DRUCKEN. [-]/[=] FUR UI-SKALIERUNG." },
+    ["it"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - SOTTOMENU MOD", pane_mods = "[PANNELLO: MOD]", pane_opts = "[PANNELLO: OPZIONI]", mods = "MOD (%d)  [1-0 SALTA]", submenu = "SOTTOMENU: %s  |  VOCE %d/%d  |  PAG %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "MOD SELEZIONATA: %s (%d OPZIONI) - PREMI DESTRA, SPAZIO O 1-0 PER MODIFICARE LE OPZIONI. [-]/[=] SCALA UI." },
+    ["es"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - SUBMENUS DE MODS", pane_mods = "[PANEL: LISTA MODS]", pane_opts = "[PANEL: OPCIONES]", mods = "MODS (%d)  [1-0 SALTAR]", submenu = "SUBMENU: %s  |  ELEMENTO %d/%d  |  PAG %d/%d (%d/PG)", on = "< SI >", off = "< NO >", desc_mod = "MOD SELECCIONADO: %s (%d OPCIONES) - PULSA DERECHA, ESPACIO O 1-0 PARA EDITAR OPCIONES. [-]/[=] ESCALA UI." },
+    ["es-419"]  = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - SUBMENUS DE MODS", pane_mods = "[PANEL: LISTA MODS]", pane_opts = "[PANEL: OPCIONES]", mods = "MODS (%d)  [1-0 SALTAR]", submenu = "SUBMENU: %s  |  ELEMENTO %d/%d  |  PAG %d/%d (%d/PG)", on = "< SI >", off = "< NO >", desc_mod = "MOD SELECCIONADO: %s (%d OPCIONES) - PRESIONA DERECHA, ESPACIO O 1-0 PARA EDITAR OPCIONES. [-]/[=] ESCALA UI." },
+    ["pt-BR"]   = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - SUBMENUS DE MODS", pane_mods = "[PAINEL: MODS]", pane_opts = "[PAINEL: OPCOES]", mods = "MODS (%d)  [1-0 ATALHO]", submenu = "SUBMENU: %s  |  ITEM %d/%d  |  PAG %d/%d (%d/PG)", on = "< LIG >", off = "< DES >", desc_mod = "MOD SELECIONADO: %s (%d OPCOES) - PRESSIONE DIREITA, ESPACO OU 1-0 PARA EDITAR OPCOES. [-]/[=] ESCALA UI." },
+    ["pl"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - PODMENU MODOW", pane_mods = "[PANEL: LISTA MODOW]", pane_opts = "[PANEL: OPCJE]", mods = "MODY (%d)  [1-0 SKOK]", submenu = "PODMENU: %s  |  POZYCJA %d/%d  |  STR %d/%d (%d/STR)", on = "< WL >", off = "< WYL >", desc_mod = "WYBRANY MOD: %s (%d OPCJI) - NACISNIJ PRAWO, SPACJE LUB 1-0 ABY EDYTOWAC OPCJE. [-]/[=] SKALA UI." },
+    ["ru"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - PODMENYU MODOV", pane_mods = "[PANEL: SPISOK MODOV]", pane_opts = "[PANEL: NASTROYKI]", mods = "MODY (%d)  [1-0 VYBOR]", submenu = "PODMENYU: %s  |  ELEMENT %d/%d  |  STR %d/%d (%d/STR)", on = "< VKL >", off = "< VYKL >", desc_mod = "VYBRAN MOD: %s (%d OPTSIY) - NAZHMITE VPRAVO, PROBEL ILI 1-0 DLYA NASTROYKI. [-]/[=] MASSHTAB UI." },
+    ["ja"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD SUBMENUS (JA)", pane_mods = "[PANE: MOD ICHIRAN]", pane_opts = "[PANE: SETTEI]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  KOMOKU %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SENTAKU MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
+    ["ko"]      = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD SUBMENUS (KO)", pane_mods = "[PANE: MOD MOKROK]", pane_opts = "[PANE: SEOLJEONG]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  HANGMOK %d/%d  |  PAGE %d/%d (%d/PG)", on = "< ON >", off = "< OFF >", desc_mod = "SEONTAEK MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
+    ["zh-Hans"] = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD SUBMENUS (ZHS)", pane_mods = "[PANE: MOD LIEBIAO]", pane_opts = "[PANE: XUANXIANG]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  XIANGMU %d/%d  |  PAGE %d/%d (%d/PG)", on = "< KAI >", off = "< GUAN >", desc_mod = "DANGQIAN MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
+    ["zh-Hant"] = { hdr = "UNIVERSAL MOD LOADER v2.0.8 - MOD SUBMENUS (ZHT)", pane_mods = "[PANE: MOD LIEBIAO]", pane_opts = "[PANE: XUANXIANG]", mods = "MODS (%d)  [1-0 JUMP]", submenu = "SUBMENU: %s  |  XIANGMU %d/%d  |  PAGE %d/%d (%d/PG)", on = "< KAI >", off = "< GUAN >", desc_mod = "DANGQIAN MOD: %s (%d OPTIONS) - PRESS RIGHT, SPACE, OR 1-0 TO EDIT OPTIONS. [-]/[=] UI SCALE." },
 }
 
 -- Unicode -> ASCII Transliteration Tables (Latin-1, Latin Extended-A, Cyrillic, Fullwidth, Punctuation)
@@ -1419,6 +1419,18 @@ local function resolve_option_category(opt_id, spec)
 end
 
 local function build_mod_groups(order, reg)
+    local function is_blank_choice_divider(spec)
+        if type(spec) ~= "table" or spec.type ~= "choice" or type(spec.choices) ~= "table" or #spec.choices == 0 then
+            return false
+        end
+        for i = 1, #spec.choices do
+            local c = spec.choices[i]
+            if type(c) ~= "string" or c:match("^%s*(.-)%s*$") ~= "" then
+                return false
+            end
+        end
+        return true
+    end
     local groups = {}
     local by_name = {}
     for i = 1, #order do
@@ -1426,7 +1438,6 @@ local function build_mod_groups(order, reg)
         local spec = reg[opt_id] or {}
         if spec.type ~= "data" and spec.hidden ~= true then
             local gname = resolve_mod_group_name(opt_id, spec)
-            local cat_name = resolve_option_category(opt_id, spec)
             local grp = by_name[gname]
             if not grp then
                 grp = {
@@ -1439,17 +1450,54 @@ local function build_mod_groups(order, reg)
                 by_name[gname] = grp
                 groups[#groups + 1] = grp
             end
-            grp.ids[#grp.ids + 1] = opt_id
-            grp.global_indices[#grp.global_indices + 1] = i
 
-            local cat = grp.categories_by_name[cat_name]
-            if not cat then
-                cat = { name = cat_name, ids = {}, global_indices = {} }
-                grp.categories_by_name[cat_name] = cat
-                grp.categories[#grp.categories + 1] = cat
+            if is_blank_choice_divider(spec) then
+                local lbl = clean_display_text(spec.label, ""):gsub("%s+", " "):match("^%s*(.-)%s*$")
+                if lbl ~= "" and lbl ~= "?" then
+                    grp._cur_heading = lbl:upper()
+                    grp._cur_fold = (type(spec.fold) == "boolean") and spec.fold or nil
+                end
+            else
+                if spec.heading ~= nil then
+                    local raw_h = spec.heading
+                    if type(raw_h) == "function" then
+                        local ok_h, res_h = pcall(raw_h)
+                        raw_h = ok_h and res_h or nil
+                    end
+                    local clean_h = raw_h and clean_display_text(raw_h, ""):gsub("%s+", " "):match("^%s*(.-)%s*$"):upper() or ""
+                    if clean_h ~= "" and clean_h ~= "?" and not spec.sub then
+                        grp._cur_heading = clean_h
+                        grp._cur_fold = (type(spec.fold) == "boolean") and spec.fold or nil
+                    end
+                end
+
+                local explicit_cat = spec and (spec.category or spec.group or spec.folder or spec.section or spec.parent or spec.subgroup)
+                local cat_name
+                if explicit_cat ~= nil and explicit_cat ~= "" then
+                    cat_name = resolve_option_category(opt_id, spec)
+                elseif grp._cur_heading and grp._cur_heading ~= "" then
+                    cat_name = grp._cur_heading
+                else
+                    cat_name = resolve_option_category(opt_id, spec)
+                end
+
+                grp.ids[#grp.ids + 1] = opt_id
+                grp.global_indices[#grp.global_indices + 1] = i
+
+                local cat = grp.categories_by_name[cat_name]
+                if not cat then
+                    cat = {
+                        name = cat_name,
+                        ids = {},
+                        global_indices = {},
+                        default_fold = (cat_name == grp._cur_heading) and grp._cur_fold or nil
+                    }
+                    grp.categories_by_name[cat_name] = cat
+                    grp.categories[#grp.categories + 1] = cat
+                end
+                cat.ids[#cat.ids + 1] = opt_id
+                cat.global_indices[#cat.global_indices + 1] = i
             end
-            cat.ids[#cat.ids + 1] = opt_id
-            cat.global_indices[#cat.global_indices + 1] = i
         end
     end
     return groups
@@ -1484,7 +1532,9 @@ local function build_group_visible_items(grp, reg)
         local fold_key = grp.name .. "::" .. cat.name
         local is_collapsed = uml_ui_fold_states[fold_key]
         if is_collapsed == nil then
-            if num_cats > 3 then
+            if cat.default_fold ~= nil then
+                is_collapsed = (cat.default_fold == true)
+            elseif num_cats > 3 then
                 is_collapsed = (c_idx > 1)
             else
                 is_collapsed = false
@@ -3219,7 +3269,13 @@ local function handle_uml_menu_input(dt)
         end
 
         if cur_item and cur_item.is_category then
-            if right_hit or space_hit or enter_hit then
+            if space_hit or enter_hit then
+                uml_ui_fold_states[cur_item.fold_key] = not cur_item.collapsed
+                log_write(string.format("[UML] Category '%s' %s", cur_item.category_name, cur_item.collapsed and "expanded" or "collapsed"))
+                sync_submenu_state(order, reg)
+                uml_internal.notify_menu_listeners()
+                return
+            elseif right_hit then
                 if cur_item.collapsed then
                     uml_ui_fold_states[cur_item.fold_key] = false
                     log_write(string.format("[UML] Category '%s' expanded", cur_item.category_name))
@@ -4314,6 +4370,7 @@ package.preload["BootModLoader"] = function() return BootModLoader end
 package.loaded["BootModLoader"] = BootModLoader
 
 -- 3. HD2 Lua Runtime (hd2rt)
+uml_internal.external_rat_host = (rawget(_G, "SharedLoader") ~= nil)
 local hd2rt_listeners = {}
 local hd2rt = {
     _VERSION = "0.1.0",
@@ -4346,15 +4403,16 @@ local hd2rt = {
         loaded_modules[id] = "loaded"
     end
 }
-_G.hd2rt = hd2rt
-_G.hd2runtime = hd2rt
-_G.HD2Runtime = hd2rt
-package.preload["hd2rt"] = function() return hd2rt end
-package.preload["hd2runtime"] = function() return hd2rt end
-package.preload["HD2Runtime"] = function() return hd2rt end
-package.loaded["hd2rt"] = hd2rt
-package.loaded["hd2runtime"] = hd2rt
-package.loaded["HD2Runtime"] = hd2rt
+uml_internal.hd2rt_fallback = hd2rt
+if rawget(_G, "hd2rt") == nil then _G.hd2rt = hd2rt end
+if rawget(_G, "hd2runtime") == nil then _G.hd2runtime = hd2rt end
+if rawget(_G, "HD2Runtime") == nil then _G.HD2Runtime = hd2rt end
+if package.preload["hd2rt"] == nil then package.preload["hd2rt"] = function() return rawget(_G, "HD2Runtime") or hd2rt end end
+if package.preload["hd2runtime"] == nil then package.preload["hd2runtime"] = function() return rawget(_G, "HD2Runtime") or hd2rt end end
+if package.preload["HD2Runtime"] == nil then package.preload["HD2Runtime"] = function() return rawget(_G, "HD2Runtime") or hd2rt end end
+if package.loaded["hd2rt"] == nil then package.loaded["hd2rt"] = rawget(_G, "HD2Runtime") or hd2rt end
+if package.loaded["hd2runtime"] == nil then package.loaded["hd2runtime"] = rawget(_G, "HD2Runtime") or hd2rt end
+if package.loaded["HD2Runtime"] == nil then package.loaded["HD2Runtime"] = rawget(_G, "HD2Runtime") or hd2rt end
 
 -- 4. Chef Shared Loader Emulation (API Levels 1, 2, 3+)
 uml_internal.chef_custom_titles = uml_internal.chef_custom_titles or {}
@@ -4449,14 +4507,40 @@ function uml_internal.build_chef_host()
         clock = 0, frame = 0, wid = 0, main = nil, since = 0, wtime = -1, mission = false, units_at = -100,
         fn_cache = {}, keys = {}, watches = {}, watched_kinds = {}, kind_units = {}, kind_gen = 0,
         debug_names = setmetatable({}, { __mode = "k" }), unit_kinds = setmetatable({}, { __mode = "k" }),
+        seen_now = setmetatable({}, { __mode = "k" }), seen_before = setmetatable({}, { __mode = "k" }),
+        bad_kinds = { ["46cab355bd8d4d37"] = true },
         shared_scan = nil, next_shared_scan = 0,
         gui = nil, gui_world = nil, gui_ui = false, worlds = 0, next_try = 0, frame_gui = false, frame_gui_at = -1,
         tex_guis = {}, tex_gui_world = nil, tex_gui_count = 0,
         line_obj = nil, line_world = nil, line_dirty = false, line_shown = false, line_reset_frame = -1,
-        spawned_units = {},
+        spawned_units = {}, spawned_particles = {}, mod_budgets = {},
+        crash_skip = {}, crash_proven = {}, crash_trace_f = nil, crash_dir = nil,
         cam = { unit = nil, cam = nil, list = nil, i = 0, retry = 0, frame = -1, data = nil, wid = -1 }
     }
     local fmt = string.format
+    local GUARD = {
+        unit_asks = {
+            ["Unit.world_position"] = true, ["Unit.world_rotation"] = true, ["Unit.world_pose"] = true,
+            ["Unit.num_meshes"] = true, ["Unit.mesh"] = true, ["Unit.local_position"] = true,
+            ["Unit.local_rotation"] = true, ["Unit.local_scale"] = true, ["Unit.local_pose"] = true,
+            ["Unit.set_local_position"] = true, ["Unit.set_local_rotation"] = true,
+            ["Unit.set_local_scale"] = true, ["Unit.set_local_pose"] = true,
+            ["Unit.set_mesh_visibility"] = true, ["Unit.box"] = true
+        },
+        never_tables = {
+            Localizer = "it ends the game", PluginManager = "native code",
+            Http = "the network", WebSocket = "the network"
+        },
+        never_calls = {
+            ["GameSession.set_game_object_field"] = "other players' game",
+            ["GameSession.create_game_object"] = "other players' game",
+            ["GameSession.destroy_game_object"] = "other players' game",
+            ["GameSession.migrate_game_object"] = "other players' game",
+            ["GameSession.migrate_game_session_host"] = "other players' game",
+            ["Network.write_dump_tag"] = "the network",
+            ["AI.find_intersecting_units"] = "it ends the game"
+        }
+    }
 
     local function engine() local sr = rawget(_G, "stingray") if type(sr) == "table" then return sr end return nil end
     local function field(tab, k)
@@ -4511,7 +4595,7 @@ function uml_internal.build_chef_host()
         if ok then return ... end
         return nil, tostring((...))
     end
-    function H.call(name, ...)
+    function H.raw_call(name, ...)
         if name == "Unit.debug_name" then
             local u = ...
             if u ~= nil then
@@ -4528,6 +4612,195 @@ function uml_internal.build_chef_host()
         local f = fn_of(name)
         if not f then return nil, "missing" end
         return ret(pcall(f, ...))
+    end
+    local function crumb(line)
+        local tf = H.crash_trace_f
+        if not tf then return end
+        local clean = tostring(line):gsub("%c", "?")
+        pcall(tf.write, tf, clean .. "\n")
+        pcall(tf.flush, tf)
+    end
+    function H.unit_gone(u)
+        if u == nil then return true end
+        return H.seen_before[u] ~= nil and not H.seen_now[u]
+    end
+    function H.stamp_unit(u)
+        if u ~= nil then H.seen_now[u] = true end
+    end
+    local function get_crash_dir(dir_override)
+        if type(dir_override) == "string" and dir_override ~= "" then return dir_override end
+        local ok_a, appdata = pcall(os.getenv, "APPDATA")
+        if ok_a and type(appdata) == "string" and appdata ~= "" then
+            return appdata .. "\\Arrowhead\\Helldivers2"
+        end
+        return H.log_directory or "."
+    end
+    function H.init_crash_journal(dir_override)
+        if H.crash_trace_f then
+            pcall(H.crash_trace_f.close, H.crash_trace_f)
+            H.crash_trace_f = nil
+        end
+        local dir = get_crash_dir(dir_override)
+        H.crash_dir = dir
+        H.crash_skip = {}
+        H.crash_proven = {}
+        local state_path = dir .. "\\uml_crash_state.txt"
+        local trace_path = dir .. "\\uml_crash_trace.txt"
+        local header_tag = "# uml_crash_state 2.0.8"
+        local state_dirty = false
+        local ok_s, sf = pcall(io.open, state_path, "r")
+        if ok_s and sf then
+            local first = sf:read("*l")
+            if first == header_tag then
+                for line in sf:lines() do
+                    local k = line:match("^skip (.+)$")
+                    if k and k ~= "" then H.crash_skip[k] = true end
+                end
+            end
+            pcall(sf.close, sf)
+        end
+        local ok_t, tf_prev = pcall(io.open, trace_path, "r")
+        if ok_t and tf_prev then
+            local first = tf_prev:read("*l")
+            if first == "# uml_crash_trace 2.0.8" then
+                local pending, clean_exit = {}, false
+                for line in tf_prev:lines() do
+                    if line == "clean" then
+                        clean_exit = true
+                    else
+                        local bk = line:match("^> (.+)$")
+                        if bk then
+                            pending[bk] = true
+                        else
+                            local ek = line:match("^< (.+)$")
+                            if ek then pending[ek] = nil end
+                        end
+                    end
+                end
+                if not clean_exit then
+                    for k in pairs(pending) do
+                        if not H.crash_skip[k] then
+                            H.crash_skip[k] = true
+                            state_dirty = true
+                            log_write("[CrashGuard] Skipping previously crashed call: " .. tostring(k))
+                        end
+                    end
+                end
+            end
+            pcall(tf_prev.close, tf_prev)
+        end
+        if state_dirty then
+            local ok_w, wf = pcall(io.open, state_path, "w")
+            if ok_w and wf then
+                pcall(wf.write, wf, header_tag .. "\n")
+                for k in pairs(H.crash_skip) do
+                    pcall(wf.write, wf, "skip " .. tostring(k) .. "\n")
+                end
+                pcall(wf.flush, wf)
+                pcall(wf.close, wf)
+            end
+        end
+        local ok_o, tf_new = pcall(io.open, trace_path, "w")
+        if ok_o and tf_new then
+            H.crash_trace_f = tf_new
+            pcall(tf_new.write, tf_new, "# uml_crash_trace 2.0.8\n")
+            pcall(tf_new.flush, tf_new)
+        end
+    end
+    function H.close_crash_journal()
+        local tf = H.crash_trace_f
+        if tf then
+            pcall(tf.write, tf, "clean\n")
+            pcall(tf.flush, tf)
+            pcall(tf.close, tf)
+            H.crash_trace_f = nil
+        end
+    end
+    local function guarded_ret(ck, name, ok, ...)
+        if ck then crumb("< " .. ck) end
+        if not ok then return nil, tostring((...)) end
+        if name == "Unit.debug_name" then
+            local res = ...
+            return res
+        elseif name == "World.units" or name == "World.units_by_resource" then
+            local list = ...
+            if type(list) == "table" then
+                for i = 1, #list do
+                    local u = list[i]
+                    if u ~= nil then H.seen_now[u] = true end
+                end
+            end
+        end
+        return ...
+    end
+    function H.guarded_call(owner, name, kind_tag, ...)
+        if type(name) ~= "string" or name == "" then return nil, "missing" end
+        local t_pref, fn_part = name:match("^([%w_]+)%.([%w_]+)$")
+        if fn_part and fn_part:sub(1, 2) == "__" then
+            return nil, name .. " is not available to mods (not an engine call)"
+        end
+        local why = GUARD.never_calls[name] or (t_pref and GUARD.never_tables[t_pref])
+        if why then
+            return nil, name .. " is not available to mods (" .. why .. ")"
+        end
+        local is_unit_ask = GUARD.unit_asks[name] or (name:sub(1, 14) == "Unit.teleport_")
+        if is_unit_ask then
+            local u = ...
+            if u == nil or u ~= u then return nil, "no unit" end
+            if H.unit_gone(u) then return nil, "unit is from a previous world" end
+            if H.main ~= nil and H.clock - H.since < 3 then return nil, "world not settled yet" end
+            local k = (type(kind_tag) == "string" and kind_tag ~= "") and kind_tag:lower() or nil
+            if not k then
+                local cached_k = H.unit_kinds[u]
+                if cached_k ~= nil then
+                    k = cached_k or nil
+                else
+                    local dn = H.raw_call("Unit.debug_name", u)
+                    local m = type(dn) == "string" and dn:match("#ID%[(%x+)%]")
+                    k = m and m:lower() or nil
+                    H.unit_kinds[u] = k or false
+                end
+            end
+            if k and H.bad_kinds[k] then
+                return nil, "runtime-built unit (" .. k .. "): asking it that ends the game"
+            end
+            H.seen_now[u] = true
+        elseif t_pref == "Unit" and name ~= "Unit.alive" and name ~= "Unit.debug_name" then
+            local u = ...
+            if u ~= nil and H.unit_gone(u) then return nil, "unit is from a previous world" end
+        end
+        local ck = tostring(owner or "loader") .. "|" .. name .. ((type(kind_tag) == "string" and kind_tag ~= "") and ("|" .. kind_tag) or "")
+        if H.crash_skip[ck] then return nil, "skipped" end
+        if name == "Unit.debug_name" then
+            local u = ...
+            if u ~= nil and H.debug_names[u] ~= nil then return H.debug_names[u] end
+        end
+        local f = fn_of(name)
+        if not f then return nil, "missing" end
+        if not H.crash_proven[ck] then
+            H.crash_proven[ck] = true
+            crumb("> " .. ck)
+            if name == "Unit.debug_name" then
+                local u = ...
+                local ok, res = pcall(f, ...)
+                crumb("< " .. ck)
+                if not ok then return nil, tostring(res) end
+                if u ~= nil and type(res) == "string" then H.debug_names[u] = res end
+                return res
+            end
+            return guarded_ret(ck, name, pcall(f, ...))
+        end
+        if name == "Unit.debug_name" then
+            local u = ...
+            local ok, res = pcall(f, ...)
+            if not ok then return nil, tostring(res) end
+            if u ~= nil and type(res) == "string" then H.debug_names[u] = res end
+            return res
+        end
+        return guarded_ret(nil, name, pcall(f, ...))
+    end
+    function H.call(name, ...)
+        return H.guarded_call(uml_internal.current_mod_owner() or "loader", name, nil, ...)
     end
 
     -- files: the game's settings folder, the game folder from package.path
@@ -4665,7 +4938,9 @@ function uml_internal.build_chef_host()
     -- IdString64 temporary, never cached across frames), and when needed in a mission, a single shared background
     -- world scan cached per unit so multiple watches never duplicate World.units / Unit.debug_name passes.
     local function place(u, k, items)
+        if k and H.bad_kinds[k] then return end
         if H.unit_alive(u) then
+            H.stamp_unit(u)
             local x, y, z = xyz((H.call("Unit.world_position", u, 1)))
             if x then items[#items + 1] = { unit = u, kind = k, x = x, y = y, z = z } end
         end
@@ -4707,8 +4982,9 @@ function uml_internal.build_chef_host()
         local by_kind = S.by_kind
         for i = S.i + 1, last do
             local u = S.list[i]
+            H.stamp_unit(u)
             local k = resolve_unit_kind(u)
-            if k and wk[k] then
+            if k and not H.bad_kinds[k] and wk[k] then
                 local bucket = by_kind[k]
                 if not bucket then bucket = {} by_kind[k] = bucket end
                 bucket[#bucket + 1] = u
@@ -5265,31 +5541,118 @@ function uml_internal.build_chef_host()
         if px * px + py * py + pz * pz <= 2.25 then return math.max(0, proj - 1.0) end
         return nil
     end
-    function H.spawn(res_hex, x, y, z)
+    function H.spawn(res_hex, x, y, z, owner)
         local main, sr = H.world(), engine()
         if not main or not sr or type(res_hex) ~= "string" then return nil, "no world" end
         local V3 = field(sr, "Vector3")
-        local id = H.call("IdString64.from_hex", res_hex) or res_hex
+        local id = H.raw_call("IdString64.from_hex", res_hex) or res_hex
         if not V3 or not id then return nil, "no vector/id" end
         local pos = V3(tonumber(x) or 0, tonumber(y) or 0, tonumber(z) or 0)
-        local u, err = H.call("World.spawn_unit", main, id, pos)
+        local u, err = H.raw_call("World.spawn_unit", main, id, pos)
         if not u then
-            local q = H.call("Quaternion.identity")
+            local q = H.raw_call("Quaternion.identity")
             if q ~= nil then
-                u, err = H.call("World.spawn_unit", main, id, pos, q)
+                u, err = H.raw_call("World.spawn_unit", main, id, pos, q)
             end
         end
         if not u then return nil, err or "spawn failed" end
+        H.stamp_unit(u)
         H.spawned_units = H.spawned_units or {}
         if #H.spawned_units >= 512 then
             local alive = {}
-            for _, v in ipairs(H.spawned_units) do
-                if H.unit_alive(v) then alive[#alive + 1] = v end
+            for _, m in ipairs(H.spawned_units) do
+                local vu = type(m) == "table" and m.u or m
+                if H.unit_alive(vu) then alive[#alive + 1] = m end
             end
             H.spawned_units = alive
         end
-        H.spawned_units[#H.spawned_units + 1] = u
+        H.spawned_units[#H.spawned_units + 1] = { owner = owner or uml_internal.current_mod_owner() or "chef", u = u, wid = H.wid }
         return u
+    end
+    function H.despawn(u, owner)
+        if u == nil then return false end
+        local list = H.spawned_units or {}
+        for i = #list, 1, -1 do
+            local m = list[i]
+            local vu = type(m) == "table" and m.u or m
+            local m_owner = type(m) == "table" and m.owner or nil
+            local m_wid = type(m) == "table" and m.wid or H.wid
+            if vu == u and (owner == nil or m_owner == nil or m_owner == owner) then
+                table.remove(list, i)
+                if m_wid == H.wid and H.main and H.unit_alive(u) then
+                    H.raw_call("World.destroy_unit", H.main, u)
+                end
+                return true
+            end
+        end
+        return false
+    end
+    function H.particles(res, x, y, z, owner)
+        local main, sr = H.world(), engine()
+        if not main or not sr then return nil, "no world yet" end
+        x, y, z = tonumber(x) or 0, tonumber(y) or 0, tonumber(z) or 0
+        if not (x == x and y == y and z == z and math.abs(x) < 1e300 and math.abs(y) < 1e300 and math.abs(z) < 1e300) then
+            return nil, "x, y, z: finite numbers"
+        end
+        local V3 = field(sr, "Vector3")
+        local id = type(res) == "string" and (H.raw_call("IdString64.from_hex", res) or res) or res
+        if not V3 or not id then return nil, "no id or position" end
+        local h, err = H.raw_call("World.create_particles", main, id, V3(x, y, z))
+        if h == nil then return nil, err or "create_particles failed" end
+        H.spawned_particles = H.spawned_particles or {}
+        H.spawned_particles[#H.spawned_particles + 1] = { owner = owner or uml_internal.current_mod_owner() or "chef", h = h, wid = H.wid }
+        return h
+    end
+    function H.stop_particles(h, owner)
+        if h == nil then return false end
+        local list = H.spawned_particles or {}
+        for i = #list, 1, -1 do
+            local m = list[i]
+            if m.h == h and (owner == nil or m.owner == owner) then
+                table.remove(list, i)
+                if m.wid == H.wid and H.main then
+                    local playing = H.raw_call("World.are_particles_playing", H.main, h)
+                    if playing ~= false then
+                        H.raw_call("World.destroy_particles", H.main, h)
+                    end
+                end
+                return true
+            end
+        end
+        return false
+    end
+    function H.budget(ms, owner)
+        local key = owner or uml_internal.current_mod_owner() or "chef"
+        if type(ms) == "number" and ms > 0 then
+            H.mod_budgets[key] = ms
+        end
+        return H.mod_budgets[key] or 4.0
+    end
+    function H.link(child, parent, parent_node, child_node)
+        local main = H.world()
+        if not main then return nil, "no world yet" end
+        if H.unit_gone(child) or H.unit_gone(parent) then return nil, "not in this world" end
+        local pn = parent_node or 1
+        if type(pn) == "string" then
+            pn = H.unit_node(parent, pn)
+            if not pn then return nil, "no node " .. tostring(parent_node) end
+        end
+        local cn = child_node or 1
+        if type(cn) == "string" then
+            cn = H.unit_node(child, cn)
+            if not cn then return nil, "no node " .. tostring(child_node) end
+        end
+        local _, err = H.raw_call("World.link_unit", main, child, cn, parent, pn)
+        if err then return nil, err end
+        return true
+    end
+    function H.unlink(child)
+        local main = H.world()
+        if not main then return nil, "no world yet" end
+        if H.unit_gone(child) then return nil, "not in this world" end
+        local _, err = H.raw_call("World.unlink_unit", main, child)
+        if err then return nil, err end
+        return true
     end
     -- Chef's text signature is chef.text(x, y, str, px, c, layer), where px is the 5x7 scale (cap / 7).
     -- Legacy (str, x, y, size, c, layer) is also accepted if the first argument is a string.
@@ -5319,16 +5682,22 @@ function uml_internal.build_chef_host()
     end
 
     -- once a frame, before any mod: the clock, the world, the GUI (fetched on the first draw), the unit watches
+    local function roll_seen_units()
+        for u in pairs(H.seen_now) do H.seen_before[u] = true end
+        H.seen_now = setmetatable({}, { __mode = "k" })
+    end
     function H.step(dt)
         H.frame = H.frame + 1
         local step = tonumber(dt)
         if not step or step ~= step or step < 0 or step > 0.5 then step = 1 / 60 end
         H.clock = H.clock + step
-        local main = H.call("Application.main_world")
+        local main = H.raw_call("Application.main_world")
         if main ~= H.main then
             H.main, H.since, H.wtime, H.wid, H.line_obj, H.line_world = main, H.clock, -1, H.wid + 1, nil, nil
             H.line_dirty, H.line_shown, H.line_reset_frame = false, false, -1
             H.spawned_units = {}
+            H.spawned_particles = {}
+            roll_seen_units()
             reset_all_guis()
             H.debug_names = setmetatable({}, { __mode = "k" })
             H.unit_kinds = setmetatable({}, { __mode = "k" })
@@ -5337,19 +5706,25 @@ function uml_internal.build_chef_host()
             H.next_shared_scan = 0
         end
         if main ~= nil then
-            local t = H.call("World.time", main)
+            local t = H.raw_call("World.time", main)
             if type(t) == "number" then
                 if t < H.wtime then
                     H.since, H.wid = H.clock, H.wid + 1
                     if H.line_obj and H.line_world == main then
-                        pcall(H.call, "LineObject.reset", H.line_obj)
-                        pcall(H.call, "LineObject.dispatch", main, H.line_obj)
+                        pcall(H.raw_call, "LineObject.reset", H.line_obj)
+                        pcall(H.raw_call, "LineObject.dispatch", main, H.line_obj)
                     end
                     H.line_obj, H.line_world, H.line_dirty, H.line_shown, H.line_reset_frame = nil, nil, false, false, -1
-                    for _, u in ipairs(H.spawned_units or {}) do
-                        if H.unit_alive(u) then pcall(H.call, "World.destroy_unit", main, u) end
+                    for _, m in ipairs(H.spawned_units or {}) do
+                        local u = type(m) == "table" and m.u or m
+                        if H.unit_alive(u) then pcall(H.raw_call, "World.destroy_unit", main, u) end
+                    end
+                    for _, mp in ipairs(H.spawned_particles or {}) do
+                        if mp.h ~= nil then pcall(H.raw_call, "World.destroy_particles", main, mp.h) end
                     end
                     H.spawned_units = {}
+                    H.spawned_particles = {}
+                    roll_seen_units()
                     reset_all_guis()
                     H.kind_units = {}
                     H.shared_scan = nil
@@ -5359,7 +5734,7 @@ function uml_internal.build_chef_host()
             end
             if H.clock - H.units_at > 2 then
                 H.units_at = H.clock
-                local n = H.call("World.num_units", main)
+                local n = H.raw_call("World.num_units", main)
                 local m = type(n) == "number" and n > 5000
                 if m ~= H.mission then H.mission, H.wid = m, H.wid + 1 end
             end
@@ -5438,9 +5813,15 @@ function uml_internal.build_chef_host()
         function b.down() return H.bound_down(b.key()) end
         return b
     end
+    H.init_crash_journal()
     return H
 end
 uml_internal.chef_host = uml_internal.build_chef_host()
+uml_internal.register_shutdown_hook("uml_crash_journal_close", function()
+    if uml_internal.chef_host and uml_internal.chef_host.close_crash_journal then
+        uml_internal.chef_host.close_crash_journal()
+    end
+end, "UniversalModLoader")
 uml_internal.chef_manager_options = uml_internal.chef_manager_options or {}
 
 -- Chef runs each mod in its own environment, where `chef` is that mod's helpers; globals still read from and write to
@@ -5590,7 +5971,7 @@ end
 chef_api = {
     api_level = 3,
     loader_name = "UniversalModLoader",
-    loader_version = "2.0.7",
+    loader_version = "2.0.8",
     is_chef_loader = true,
     is_universal_loader = true,
     shared = chef_shared_state,
@@ -5772,7 +6153,7 @@ chef_api = {
     -- call for the guard. The older UML form call_kind(kind, fn, ...) / call_kind(fn, ...) is still accepted.
     call_kind = function(name, kind, ...)
         if type(name) == "string" and type(kind) ~= "function" then
-            return uml_internal.chef_host.call(name, ...)
+            return uml_internal.chef_host.guarded_call(uml_internal.current_mod_owner() or "chef", name, type(kind) == "string" and kind or nil, ...)
         end
         if type(name) == "function" then
             local ok, res = pcall(name, kind, ...)
@@ -5817,7 +6198,7 @@ create_chef_mod_context = function(mod_name)
     ctx = {
         api_level = 3,
         loader_name = "UniversalModLoader",
-        loader_version = "2.0.7",
+        loader_version = "2.0.8",
         is_chef_loader = true,
         is_universal_loader = true,
         mod_name = mod_name,
@@ -5903,6 +6284,30 @@ create_chef_mod_context = function(mod_name)
         if a == ctx then a, b, c = b, c, d end
         return uml_internal.chef_host.make_bind(reg_opt, ctx.get, a, b, c)
     end
+    ctx.call = function(name, ...)
+        return uml_internal.chef_host.guarded_call(mod_name, name, nil, ...)
+    end
+    ctx.call_kind = function(name, kind, ...)
+        if type(name) == "string" and type(kind) ~= "function" then
+            return uml_internal.chef_host.guarded_call(mod_name, name, type(kind) == "string" and kind or nil, ...)
+        end
+        return chef_api.call_kind(name, kind, ...)
+    end
+    ctx.spawn = function(res_hex, x, y, z)
+        return uml_internal.chef_host.spawn(res_hex, x, y, z, mod_name)
+    end
+    ctx.despawn = function(u)
+        return uml_internal.chef_host.despawn(u, mod_name)
+    end
+    ctx.particles = function(res, x, y, z)
+        return uml_internal.chef_host.particles(res, x, y, z, mod_name)
+    end
+    ctx.stop_particles = function(h)
+        return uml_internal.chef_host.stop_particles(h, mod_name)
+    end
+    ctx.budget = function(ms)
+        return uml_internal.chef_host.budget(ms, mod_name)
+    end
     -- the mod manager's ticked options ("-- HD2-Options: <mod>" resources) for this mod
     local mgr = uml_internal.chef_manager_options[mod_name]
     if type(mgr) == "table" then
@@ -5941,21 +6346,32 @@ do
     chef_api.TOP = H.TOP
     chef_api.loader = "UniversalModLoader"
     chef_api.sep, chef_api.log_directory, chef_api.game_root = H.sep, H.log_directory, H.game_root
+    chef_api.log_file = H.log_directory .. H.sep .. "UniversalModLoader.log"
     for _, name in ipairs({
         "time", "call", "fn_of", "world", "world_id", "in_mission", "watch", "units_near", "camera",
         "unit_alive", "unit_kind", "unit_node", "unit_position", "unit_rotation", "setting",
         "key_known", "key_down", "key_pressed", "mouse_down", "mouse_pressed", "wheel", "mouse_delta", "hold_mouse",
         "peer_id", "menu_open", "notify", "mods", "read_file", "screen", "color",
         "rect", "triangle", "arc", "ring", "circle", "bitmap", "bitmap_uv", "world_to_screen", "line", "ray_box", "spawn",
+        "despawn", "particles", "stop_particles", "budget", "link", "unlink",
         "text", "text_width"
     }) do
         chef_api[name] = H[name]
     end
     chef_api.flush = function() return true end
-    local EXTRA_FEATURES = { menu = true, bind = true, own_log = true, save_table = true, load_table = true, save = true, load = true, title = true }
+    local CAPS = {
+        menu = true, bind = true, own_log = true, save_table = true, load_table = true, save = true, load = true, title = true,
+        units = true, spawn = true, despawn = true, budget = true, particles = true, shapes = true, notify = true,
+        mods = true, option_headings = true, option_folds = true, menu_state = true, crash_guard = true,
+        ray_box = H.fn_of("Math.ray_box_intersection") ~= false
+    }
+    chef_api.capabilities = setmetatable({}, {
+        __index = CAPS,
+        __newindex = function() error("chef.capabilities is read-only", 2) end
+    })
     chef_api.has = function(name)
         if type(name) ~= "string" then return false end
-        return EXTRA_FEATURES[name] == true or type(rawget(chef_api, name)) == "function"
+        return CAPS[name] == true or type(rawget(chef_api, name)) == "function"
     end
     local function owner() return uml_internal.current_mod_owner() or infer_caller_mod_name() or "chef" end
     chef_api.title = function(text)
@@ -7025,6 +7441,43 @@ if rawget(_G, "RatsSharedLoader") == nil then
     end
 end
 
+-- Rat's Shared Loader 1.0.1 ABI (_G.SharedLoader) shim when Rat's Shared Loader is not the outer host
+if rawget(_G, "SharedLoader") == nil then
+    _G.SharedLoader = {
+        version = "1.0.1",
+        api = 1,
+        is_universal_loader = true,
+        mod = function()
+            local owner = uml_internal.current_mod_owner() or active_loading_mod_name or "rat_addon"
+            return {
+                name = owner,
+                on = function(evt, cb)
+                    if type(evt) ~= "string" or type(cb) ~= "function" then return false end
+                    if evt == "update" then
+                        uml_internal.register_update_hook(owner .. "_sl_update", cb, owner)
+                        return true
+                    elseif evt == "render" then
+                        uml_internal.register_render_hook(owner .. "_sl_render", cb, owner)
+                        return true
+                    elseif evt == "shutdown" then
+                        uml_internal.register_shutdown_hook(owner .. "_sl_shut", cb, owner)
+                        return true
+                    elseif evt == "init" or evt == "startup" then
+                        loader_state.after_startup(cb)
+                        return true
+                    end
+                    return false
+                end,
+                log = function(...)
+                    local parts = {}
+                    for i = 1, select("#", ...) do parts[i] = tostring(select(i, ...)) end
+                    log_write("[SharedLoader:" .. tostring(owner) .. "] " .. table.concat(parts, " "))
+                end
+            }
+        end
+    }
+end
+
 -- Subsystem 14: Topological Dependency Sorter (DAG Prerequisite Resolver)
 local mod_dependencies = {}
 local function topological_sort_modules(modules, deps_map)
@@ -7632,7 +8085,7 @@ uml_internal.engine_api = {
 uml_internal.wrap_domain_colon_safe(uml_internal.engine_api)
 
 uml_api = {
-    version = "2.0.7",
+    version = "2.0.8",
     api = 2,
     mods = uml_registered_mods,
     config = uml_internal.config_api,
@@ -8873,11 +9326,22 @@ pcall(function()
                                     f:seek("set", off)
                                     local env = f:read(8)
                                     if env and #env == 8 and u32(env, 4) == 2 then
-                                        local body_len = math.min(u32(env, 0), 256)
-                                        local prefix = f:read(body_len)
-                                        if prefix and not prefix:find("Universal Mod Loader", 1, true) then
-                                            is_rogue_boot = true
-                                            log_write(string.format("[GuestBootShield] Neutralized secondary rogue boot resource (0xF476DF93691895FA) in patch_%d", p_num))
+                                        local full_len = u32(env, 0)
+                                        if full_len > 0 and full_len <= 16777216 and full_len <= len - 8 and (off + 8 + full_len) <= file_size then
+                                            local full_src = f:read(full_len)
+                                            if full_src and not full_src:sub(1, 512):find("Universal Mod Loader", 1, true) then
+                                                is_rogue_boot = true
+                                                if full_src:find("Objective Tracker " .. "Loader", 1, true) and full_src:find("OBJECTIVE_TRACKER" .. "_LOADER", 1, true) then
+                                                    uml_internal.hosted_guest_boots = uml_internal.hosted_guest_boots or {}
+                                                    local prev_g = uml_internal.hosted_guest_boots["objective_tracker"]
+                                                    if not prev_g or p_num >= prev_g.patch then
+                                                        uml_internal.hosted_guest_boots["objective_tracker"] = { source = full_src, patch = p_num }
+                                                    end
+                                                    log_write(string.format("[GuestBootHost] Queued ObjectiveTracker boot resource from patch_%d", p_num))
+                                                else
+                                                    log_write(string.format("[GuestBootShield] Neutralized secondary rogue boot resource (0xF476DF93691895FA) in patch_%d", p_num))
+                                                end
+                                            end
                                         end
                                     end
                                 end
@@ -8914,11 +9378,20 @@ pcall(function()
                                             local req_str = prefix:match("%-%-%s*HD2%-Requires:%s*([^\r\n]+)")
                                                 or prefix:match("%-%-%s*@requires%s+([^\r\n]+)")
                                                 or prefix:match("%-%-%s*Requires:%s*([^\r\n]+)")
-                                            if req_str and d_name then
-                                                req_str = req_str:gsub("%s*%-%-.*$", "")
-                                                local reqs = {}
-                                                for req in req_str:gmatch("([^,%s\"']+)") do
-                                                    reqs[#reqs + 1] = req
+                                            local after_str = prefix:match("%-%-%s*@after%s+([^\r\n]+)")
+                                            if (req_str or after_str) and d_name then
+                                                local reqs = mod_dependencies[d_name] or {}
+                                                if req_str then
+                                                    req_str = req_str:gsub("%s*%-%-.*$", "")
+                                                    for req in req_str:gmatch("([^,%s\"']+)") do
+                                                        reqs[#reqs + 1] = req
+                                                    end
+                                                end
+                                                if after_str then
+                                                    after_str = after_str:gsub("%s*%-%-.*$", "")
+                                                    for req in after_str:gmatch("([^,%s\"']+)") do
+                                                        reqs[#reqs + 1] = req
+                                                    end
                                                 end
                                                 if #reqs > 0 then
                                                     mod_dependencies[d_name] = reqs
@@ -8932,8 +9405,14 @@ pcall(function()
                                                 canon_name = matched_cand or key_0x
                                             end
 
+                                            local loader_owner = prefix:match("%-%-%s*@loader%s+([%w_%-]+)")
                                             local opt_target = (not d_name) and prefix:match("^%-%-%s*HD2%-Options:%s*([^\r\n]+)") or nil
-                                            if opt_target then
+                                            local is_ot_res = prefix:find("^%s*local%s+OT_ADDON%s*=") ~= nil or prefix:find("^%s*local%s+OT_OPTION%s*=") ~= nil
+                                            if is_ot_res then
+                                                log_write(string.format("[GuestBootHost] Leaving ObjectiveTracker resource %s in patch_%d for ObjectiveTracker", key_0x, p_num))
+                                            elseif loader_owner == "rat" and uml_internal.external_rat_host == true then
+                                                log_write(string.format("[RatInterop] Skipping '-- @loader rat' addon '%s' in patch_%d (already hosted by Rat's Shared Loader)", canon_name, p_num))
+                                            elseif opt_target then
                                                 uml_internal.absorb_manager_options(opt_target, script_content, key_0x, p_num)
                                             elseif canon_name ~= "boot" and canon_name ~= "core/boot" then
                                                 local chunk, c_err = loadstring(script_content, "@" .. canon_name)
@@ -9017,6 +9496,47 @@ end)
 
 -- Subsystem 14: Apply Topological Dependency Sort prior to execution
 candidate_modules = topological_sort_modules(candidate_modules, mod_dependencies)
+
+function uml_internal.start_hosted_guest_boots()
+    local guests = uml_internal.hosted_guest_boots
+    if type(guests) ~= "table" then return 0 end
+    local started_n = 0
+    local ot = guests["objective_tracker"]
+    if type(ot) == "table" and type(ot.source) == "string" then
+        if rawget(_G, "OBJECTIVE_TRACKER" .. "_LOADER") ~= nil then
+            log_write(string.format("[GuestBootHost] ObjectiveTracker already active; skipping duplicate in patch_%s", tostring(ot.patch)))
+        else
+            local chunk, cerr = loadstring(ot.source, "@objective_tracker_boot")
+            if not chunk then
+                log_write("[GuestBootHost] Failed to compile ObjectiveTracker: " .. tostring(cerr))
+            else
+                local guest_env = setmetatable({}, { __index = _G })
+                if type(setfenv) == "function" then pcall(setfenv, chunk, guest_env) end
+                local ok, err = safe_run_with_watchdog(chunk, 8.0)
+                if ok then
+                    if type(guest_env.init) == "function" then
+                        loader_state.after_startup(guest_env.init)
+                    end
+                    if type(guest_env.update) == "function" then
+                        uml_internal.register_update_hook("guest_boot_objective_tracker", guest_env.update, "mods/plataodomo/objective_tracker")
+                    end
+                    if type(guest_env.render) == "function" then
+                        uml_internal.register_render_hook("guest_boot_objective_tracker", guest_env.render, "mods/plataodomo/objective_tracker")
+                    end
+                    if type(guest_env.shutdown) == "function" then
+                        uml_internal.register_shutdown_hook("guest_boot_objective_tracker", guest_env.shutdown, "mods/plataodomo/objective_tracker")
+                    end
+                    started_n = started_n + 1
+                    log_write(string.format("[GuestBootHost] Hosted ObjectiveTracker from patch_%s", tostring(ot.patch)))
+                else
+                    log_write("[GuestBootHost] ObjectiveTracker error: " .. tostring(err))
+                end
+            end
+        end
+    end
+    return started_n
+end
+uml_internal.start_hosted_guest_boots()
 
 -- Pre-heal Helmet Headlamp settings file before mod execution if an older UML wrote 'off' or 'mbm_imported'
 pcall(function()
@@ -9463,7 +9983,7 @@ pcall(function()
         local res_path = appdata .. "/UniversalModLoader/in_game_test_results.json"
         local f_res = io.open(res_path, "w")
         if f_res then
-            f_res:write(string.format('{\n  "status": "PASSED",\n  "version": "2.0.7",\n  "apis": true,\n  "f9_menu": true,\n  "options": true,\n  "loaded_count": %d,\n  "failed_count": %d\n}\n', loaded_count, failed_count))
+            f_res:write(string.format('{\n  "status": "PASSED",\n  "version": "2.0.8",\n  "apis": true,\n  "f9_menu": true,\n  "options": true,\n  "loaded_count": %d,\n  "failed_count": %d\n}\n', loaded_count, failed_count))
             f_res:close()
             log_write("[TEST_MODE] In-Game Test Diagnostics Written to " .. tostring(res_path))
         end

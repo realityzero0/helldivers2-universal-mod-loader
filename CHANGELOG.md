@@ -1,5 +1,25 @@
 # Changelog — Helldivers 2 Universal Mod Loader
 
+## [2.0.8] - Chef 1.5.4 Crash Guards, Collapsible F9 Headings, Objective Tracker & Rat's Shared Loader 1.0.1 Interop
+
+### New Features & Compatibility Fixes
+1. **Stingray Engine Native Crash Guards & Chef Shared Loader 1.5.4 API (Blast & Trajectory Markers 1.5.1 — support implemented, not yet live-tested in-game)**
+   * Implemented real Stingray native crash protection inside `chef.call` / `chef.call_kind`: refuses crash-prone `Unit.*` queries on runtime-built units (`46cab355bd8d4d37`), unsettled worlds (`< 3s` after world change/hellpod drop), stale units from previous worlds, and disallowed engine tables/calls (`Localizer`, `PluginManager`, `Http`, `WebSocket`, `AI.find_intersecting_units`, `GameSession` mutations).
+   * Added persistent native crash-breadcrumb journaling (`uml_crash_trace.txt` / `uml_crash_state.txt`) that records each mod's first call to an engine function and automatically skips any call that caused a hard C++ crash on a subsequent launch.
+   * Added Chef 1.5.4 methods: `chef.despawn`, `chef.budget`, `chef.particles`, `chef.stop_particles`, `chef.link`, `chef.unlink`, `chef.log_file`, and read-only `chef.capabilities` (`option_headings`, `option_folds`, `crash_guard`, `despawn`, `budget`, `particles`, etc.). *(Unit-tested; B&TM 1.5.1 not yet live-tested in-game — community feedback welcome.)*
+2. **Collapsible F9 Category Headings for HUDdle & Chef Mods (Live-Tested)**
+   * Added full support for Chef's `spec.heading` / `spec.sub` / `spec.fold` section headers (carrying active headings across subsequent options and honoring `fold = true` default collapse state) as well as folding fallback blank-choice divider rows (`choices = { " ", "  " }`) cleanly without empty placeholder rows.
+   * Updated F9 menu navigation so pressing `Space` or `Enter` on a category header toggles collapse/expand directly.
+3. **Native Objective Tracker (`Objective Tracker Loader`) Coexistence & Hosting (Live-Tested)**
+   * Updated the archive boot scanner to recognize `Objective Tracker Loader` boot resources and host them in a clean non-top-level `setfenv` sandbox (or yield cleanly when Objective Tracker chains into UML), and to leave `OT_ADDON` / `OT_OPTION` resources to Objective Tracker Loader with zero load errors.
+4. **Rat's Shared Loader 1.0.1 / `hd2rt` / Armor Transmog 1.1.4 & 1.1.5 Interop (support implemented, not yet live-tested in-game)**
+   * Fixed UML clobbering `_G.HD2Runtime` and `package.loaded["hd2rt"]` when Rat's Shared Loader is active alongside UML.
+   * Added `_G.SharedLoader` (`version = "1.0.1"`, `SharedLoader.mod()`) shim when UML is the outer boot host so `mods/hd2rt/core` initializes the full HD2 Lua Runtime cleanly, and added `-- @loader rat` coexistence + `-- @after` dependency ordering so `mods/hd2rt/core` always loads before `mods/hd2tm/transmog` and `mods/native_notification/core`. *(Unit-tested; Armor Transmog 1.1.4/1.1.5 not yet live-tested in-game — community feedback welcome.)*
+5. **Helldivers 2 Steam Build `27243501` (`1.8.47662.0`) & Compatibility Registry**
+   * Updated supported Steam build metadata to `27243501` (`1.8.47662.0`) and added user-confirmed working mods (**Treasure Radar**, **Super Laser Sights Plus**, **Immersive First Person / Helldiver POV**, **Clear Visibility**) to `docs/COMPATIBILITY.md`.
+
+---
+
 ## [2.0.7] - Mod Manager Manifest V1 Fix & Steam Build 26926980 Compatibility
 
 ### Bug Fixes & Packaging
